@@ -1,6 +1,6 @@
 # Student Management System
 
-A Flask-based Student Management System for managing student records.
+A Flask-based Student Management System for managing student academic records.
 
 ## Features
 
