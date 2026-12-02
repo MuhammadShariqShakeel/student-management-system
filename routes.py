@@ -50,3 +50,17 @@ def delete_student(student_id):
         return jsonify({"message": "Student deleted"}), 200
     except LookupError as error:
         return jsonify({"error": str(error)}), 404
+@student_bp.route("/students/summary", methods=["GET"])
+def student_summary():
+    students = student_service.get_all_students()
+
+    total_students = len(students)
+    average_mark = (
+        sum(student["mark"] for student in students) / total_students
+        if total_students else 0
+    )
+
+    return jsonify({
+        "total_students": total_students,
+        "average_mark": round(average_mark, 2)
+    }), 200
