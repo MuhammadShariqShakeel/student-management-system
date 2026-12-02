@@ -1,7 +1,6 @@
 
-from flask import Flask
+from flask import Flask, render_template
 from routes import student_bp
-
 
 def create_app():
     app = Flask(__name__)
@@ -9,10 +8,9 @@ def create_app():
 
     @app.route("/")
     def home():
-        return "Student Management System"
+        return render_template("index.html")
 
     return app
-
 
 if __name__ == "__main__":
     app = create_app()
