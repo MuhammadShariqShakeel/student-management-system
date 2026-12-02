@@ -9,7 +9,7 @@ def calculate_grade(mark: float) -> str:
         raise ValueError("Mark must be between 0 and 100")
 
     if mark >= 80:
-        return "B"
+        return "A"
     elif mark >= 70:
         return "B"
     elif mark >= 60:
