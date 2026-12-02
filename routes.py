@@ -1,4 +1,4 @@
-
+from processing_service import run_processing
 from flask import Blueprint, request, jsonify
 from services import StudentService
 
@@ -64,3 +64,12 @@ def student_summary():
         "total_students": total_students,
         "average_mark": round(average_mark, 2)
     }), 200
+@student_bp.route("/process", methods=["GET"])
+def process_backend():
+    mode = request.args.get("mode", "sequential")
+
+    try:
+        result = run_processing(mode)
+        return jsonify(result), 200
+    except ValueError as error:
+        return jsonify({"error": str(error)}), 400
